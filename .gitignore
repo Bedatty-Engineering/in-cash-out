@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.next/
+coverage/
+dist/
+node_modules/
+storybook-static/
+test-results/
+*.log
+*.tsbuildinfo

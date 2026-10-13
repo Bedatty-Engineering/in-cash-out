@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "positive result ignores cancelled transactions",
+      "competence": "2026-01",
+      "transactions": [
+        {
+          "type": "income",
+          "amountCents": 500000,
+          "status": "paid",
+          "competence": "2026-01",
+          "settledAt": "2026-01-05T12:00:00.000Z"
+        },
+        {
+          "type": "expense",
+          "amountCents": 125050,
+          "status": "paid",
+          "competence": "2026-01",
+          "settledAt": "2026-01-10T15:00:00.000Z"
+        },
+        {
+          "type": "expense",
+          "amountCents": 90000,
+          "status": "cancelled",
+          "competence": "2026-01"
+        }
+      ],
+      "expected": {
+        "totalIncomeCents": 500000,
+        "totalExpenseCents": 125050,
+        "resultCents": 374950
+      }
+    },
+    {
+      "name": "negative result preserves the result sign",
+      "competence": "2026-02",
+      "transactions": [
+        {
+          "type": "income",
+          "amountCents": 200000,
+          "status": "paid",
+          "competence": "2026-02",
+          "settledAt": "2026-02-05T12:00:00.000Z"
+        },
+        {
+          "type": "expense",
+          "amountCents": 275125,
+          "status": "paid",
+          "competence": "2026-02",
+          "settledAt": "2026-02-08T18:00:00.000Z"
+        },
+        {
+          "type": "income",
+          "amountCents": 100000,
+          "status": "cancelled",
+          "competence": "2026-02"
+        }
+      ],
+      "expected": {
+        "totalIncomeCents": 200000,
+        "totalExpenseCents": 275125,
+        "resultCents": -75125
+      }
+    }
+  ]
+}

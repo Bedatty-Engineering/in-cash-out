@@ -1,0 +1,37 @@
+{
+  "name": "@in-cash-out/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./env": "./src/env.ts",
+    "./transaction": "./src/transaction.ts",
+    "./account": "./src/account.ts",
+    "./account-transfer": "./src/account-transfer.ts",
+    "./category": "./src/category.ts",
+    "./food-budget": "./src/food-budget.ts",
+    "./recurrence": "./src/recurrence.ts",
+    "./installment-plan": "./src/installment-plan.ts",
+    "./vault": "./src/vault.ts",
+    "./income-source": "./src/income-source.ts",
+    "./fund-pix": "./src/fund-pix.ts",
+    "./dashboard": "./src/dashboard.ts",
+    "./investment": "./src/investment.ts",
+    "./monthly-close": "./src/monthly-close.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest",
+    "test:integration": "vitest --passWithNoTests --run integration",
+    "typecheck": "tsc --noEmit",
+    "validate:env": "tsx src/validate-env.ts"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "tsx": "4.20.5",
+    "vitest": "5.0.1"
+  }
+}

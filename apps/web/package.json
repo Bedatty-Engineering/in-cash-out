@@ -1,0 +1,33 @@
+{
+  "name": "@in-cash-out/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "storybook": "storybook dev -p 6006 --host 0.0.0.0",
+    "storybook:build": "storybook build",
+    "storybook:serve": "vite preview --outDir storybook-static --host 0.0.0.0 --port 6006",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
+    "test": "vitest --configLoader runner --passWithNoTests",
+    "test:integration": "vitest --configLoader runner --passWithNoTests --run integration",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@in-cash-out/contracts": "*",
+    "next": "16.3.6",
+    "pg": "8.23.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@storybook/react-vite": "10.6.0",
+    "storybook": "10.6.0",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
+  }
+}

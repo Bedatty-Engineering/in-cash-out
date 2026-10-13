@@ -1,0 +1,78 @@
+title: Investments interface wireframes
+scope: Epic 3.4, Task 3.4.4
+route: /investments
+shell: Existing protected household shell, including navigation, household selection, and language control.
+visual_thesis: A quiet household ledger; the consolidated balance and the next entry share one working area, while dated evidence reads as a ruled history below.
+desktop:
+  reference_width: 1280px
+  regions:
+    - order: 1
+      name: Page heading
+      content: Investments title and a short patrimonial-balance explanation.
+    - order: 2
+      name: Working area
+      layout: Two columns with balance/readout on the left and entry form on the right; align both at the top.
+      left:
+        - Consolidated current balance in BRL, or an explicit unavailable value before setup.
+        - Immutable opening amount and as-of date after setup.
+        - Brief note that this is an investment balance, not ordinary income, expense, result, or the sum of account balances.
+      right:
+        - Before setup, opening form with as-of date and nonnegative amount, plus one-time/immutable explanation.
+        - After setup, movement form with kind selector, date, amount, reason, conditional fields, and action feedback.
+    - order: 3
+      name: Movement history
+      layout: Full-width ledger below the working area, with horizontal rules between entries rather than repeated cards.
+      content: Status, effective date, kind, signed investment change, product name for contributions, account name and account impact for contributions or withdrawals, reason, reverse action for completed rows, and audit disclosure.
+      footer: Load more movements when the investment list API returns a next cursor.
+mobile:
+  reference_width: 390px
+  regions:
+    - order: 1
+      name: Existing mobile shell and Investments heading
+    - order: 2
+      name: Consolidated balance and dated opening readout
+    - order: 3
+      name: Opening or movement form
+      layout: One column; conditional fields appear directly after amount and before reason and save.
+    - order: 4
+      name: Movement history
+      layout: One entry per ruled row; date, kind, status, and signed value remain visible without horizontal scrolling; longer reasons and account details wrap.
+    - order: 5
+      name: Load more movements
+  constraints: No horizontal page overflow; actions and selectors remain reachable with touch and keyboard.
+movement_form:
+  common: [Kind, effective date, amount, reason]
+  contribution: [Investment or product name, source account]
+  withdrawal: [Destination account]
+  valuation_adjustment: [Signed amount, explanation that no account money moves]
+  guidance:
+    - Only actual movements are offered; there is no planned state.
+    - A movement must be dated after the opening as-of date.
+    - Date entry uses the user's Brazil-local calendar date without changing the selected day.
+    - The amount input accepts exact cents; the signed direction is explicit for valuation adjustments.
+states:
+  loading:
+    readout: Announce loading while the opening, balance, and first history page are requested.
+    action: Disable dependent submission until the state is known; preserve layout to avoid a large shift.
+  initial_unconfigured:
+    readout: Opening not configured; never show BRL 0.00 as a substitute for unavailable balance.
+    action: Show the one-time opening form and explain that later corrections use an audited valuation adjustment.
+    history: No movement form or reverse action before setup.
+  configured_empty_history:
+    readout: Show current balance equal to the opening and its as-of date.
+    action: Show the movement form.
+    history: State that no actual movements have been recorded yet.
+  populated:
+    readout: Show consolidated current balance and immutable opening reference.
+    history: Include completed and reversed movements; mark reversed rows and expose their reversal reason without treating them as effective balance or account impact.
+  request_error:
+    readout: Explain that data could not be loaded or saved and provide a retry where applicable.
+    action: Preserve user-entered fields after a failed save; do not imply success.
+  validation_error:
+    action: Associate field errors with inputs; show a clear summary for date-on/before-opening, invalid cents, missing reason/name/account, or a negative daily-balance rejection.
+  reverse_confirmation:
+    action: Identify the chosen movement, its date and value; require a reversal reason; offer Confirm reversal and Cancel.
+    outcome: Update balance and history only after success; show a contextual error and keep the confirmation recoverable on failure.
+  audit_expanded:
+    history: Expanded disclosure within one movement row lists audit action, actor, timestamp, and change details in readable order.
+    footer: Load more audit events only when that movement's audit API returns a next cursor.

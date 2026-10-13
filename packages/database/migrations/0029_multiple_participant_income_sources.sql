@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS household_income_sources_participant_idx;

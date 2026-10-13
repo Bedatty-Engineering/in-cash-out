@@ -1,0 +1,24 @@
+{
+  "fixtureKind": "synthetic_reconciliation",
+  "provenance": "Generated synthetic integer-cent values for formula regression tests; not copied from any financial workbook or ledger.",
+  "currency": "BRL",
+  "limitations": [
+    "Synthetic income amounts are represented as paid test transactions only to exercise API formula relationships; no real income status is inferred.",
+    "Some synthetic expense components are represented as pending test transactions only to verify their exclusion from realized totals; no source-row status transitions are inferred.",
+    "Vault history is unavailable. Named Investment contributions exist, but complete dated movement/valuation history to reconstruct historical closing balances is unavailable; neither stock is compared by this fixture.",
+    "The legacy Pix-outflow register is retained only as monthly aggregate cents. Its detail rows have no status column; the user confirmed the register represents Pix outflows.",
+    "Paid Food Pix totals come from the Food table's payment-method and status fields and remain included once in ordinary paid Food expenses.",
+    "Reported Pix outflows are the sum of the legacy Pix register and paid Food expenses paid by Pix. The legacy register remains outside ordinary Total Expenses and Result; the combined Pix indicator is cross-cutting and is never added to either total."
+  ],
+  "periods": [
+    { "competence": "2026-01", "reportedIncomeCents": 1340050, "sourceExpensesAllStatusesCents": 678888, "paidExpensesCents": 654321, "paidFoodCents": 120045, "unpaidFoodCents": 0, "unpaidOtherExpensesCents": 24567, "pixRegisterCents": 45678, "paidFoodPixCents": 3210, "reportedPixOutflowsCents": 48888 },
+    { "competence": "2026-02", "reportedIncomeCents": 2876543, "sourceExpensesAllStatusesCents": 743210, "paidExpensesCents": 720000, "paidFoodCents": 187654, "unpaidFoodCents": 12345, "unpaidOtherExpensesCents": 10865, "pixRegisterCents": 132456, "paidFoodPixCents": 7890, "reportedPixOutflowsCents": 140346 },
+    { "competence": "2026-03", "reportedIncomeCents": 945678, "sourceExpensesAllStatusesCents": 812345, "paidExpensesCents": 800000, "paidFoodCents": 234567, "unpaidFoodCents": 0, "unpaidOtherExpensesCents": 12345, "pixRegisterCents": 87654, "paidFoodPixCents": 4567, "reportedPixOutflowsCents": 92221 },
+    { "competence": "2026-04", "reportedIncomeCents": 1765432, "sourceExpensesAllStatusesCents": 698765, "paidExpensesCents": 610000, "paidFoodCents": 145678, "unpaidFoodCents": 23456, "unpaidOtherExpensesCents": 65309, "pixRegisterCents": 321098, "paidFoodPixCents": 9876, "reportedPixOutflowsCents": 330974 },
+    { "competence": "2026-05", "reportedIncomeCents": 1987654, "sourceExpensesAllStatusesCents": 534210, "paidExpensesCents": 500000, "paidFoodCents": 98765, "unpaidFoodCents": 5432, "unpaidOtherExpensesCents": 28778, "pixRegisterCents": 65432, "paidFoodPixCents": 2345, "reportedPixOutflowsCents": 67777 },
+    { "competence": "2026-06", "reportedIncomeCents": 1654321, "sourceExpensesAllStatusesCents": 923456, "paidExpensesCents": 876543, "paidFoodCents": 210987, "unpaidFoodCents": 1234, "unpaidOtherExpensesCents": 45679, "pixRegisterCents": 198765, "paidFoodPixCents": 6789, "reportedPixOutflowsCents": 205554 },
+    { "competence": "2026-07", "reportedIncomeCents": 2234567, "sourceExpensesAllStatusesCents": 765432, "paidExpensesCents": 765432, "paidFoodCents": 176543, "unpaidFoodCents": 0, "unpaidOtherExpensesCents": 0, "pixRegisterCents": 54321, "paidFoodPixCents": 12345, "reportedPixOutflowsCents": 66666 },
+    { "competence": "2026-08", "reportedIncomeCents": 2456789, "sourceExpensesAllStatusesCents": 487654, "paidExpensesCents": 465432, "paidFoodCents": 87654, "unpaidFoodCents": 11111, "unpaidOtherExpensesCents": 11111, "pixRegisterCents": 76543, "paidFoodPixCents": 4321, "reportedPixOutflowsCents": 80864 },
+    { "competence": "2026-09", "reportedIncomeCents": 2123456, "sourceExpensesAllStatusesCents": 398765, "paidExpensesCents": 390000, "paidFoodCents": 65432, "unpaidFoodCents": 8765, "unpaidOtherExpensesCents": 0, "pixRegisterCents": 98765, "paidFoodPixCents": 2345, "reportedPixOutflowsCents": 101110 }
+  ]
+}

@@ -1,0 +1,64 @@
+title: Annual Investments balance chart
+scope: Epic 3.4, Task 3.4.5
+route: /dashboard
+view: Existing annual dashboard only
+source_contract:
+  field: investmentBalanceByCompetence
+  points: Twelve ordered monthly competences for the selected year, each with balanceCents as nonnegative integer cents or null.
+  null_meaning: Opening not yet configured as of that month end; render a gap and a not-configured text value, never zero.
+  available_meaning: Consolidated household investment balance at that month's end, including domain-provided carry-forward months.
+  filters: Responsible party, account, and category filters change flow data but never the consolidated investment series.
+  exclusions: No asset positions, product prices, returns, forecasts, inferred workbook balances, or additional financial calculations.
+reason_for_independent_scale: Income and expense bars represent amounts flowing during each month; investment points represent a balance held at month end. A shared vertical scale would compare unlike measures and could visually flatten or distort the existing flow chart.
+placement:
+  before: Existing monthly income and expense chart and its monthly values table remain unchanged.
+  chart: New Investments balance section after the monthly flows/table and before the consolidated year-end balances.
+  after: Existing year-end Investments readout remains the December value or Not configured.
+desktop_wireframe:
+  reference_width: 1280px
+  order:
+    - Annual heading, year and flow filters, flow summaries, existing monthly income/expense chart, existing monthly values table.
+    - Full-width Investments balance section with title, month-end/consolidated scope note, unfiltered cue, and separate plot.
+    - Compact accessible table directly below the plot with Month and Investments balance columns for all 12 months.
+    - Existing consolidated household year-end balances.
+  plot:
+    horizontal_axis: January through December in order; each month-end mark occupies one of twelve equal slots.
+    vertical_axis: Dedicated BRL balance scale, visibly labeled Period-end balance (BRL), with legible localized tick values derived from the investment series alone.
+    marks: One cyan point per available month-end value; no mark, line, or zero-height bar for null months. The point shape remains visible without color perception.
+    chart_boundary: Distinct heading and ruled section boundary separate this stock chart from the preceding flow bars without repeating the same card treatment.
+mobile_wireframe:
+  reference_width: 390px
+  order:
+    - Existing annual dashboard content and income/expense chart.
+    - Investments balance heading, scope/unfiltered note, compact independent plot.
+    - Twelve-row exact-value month table.
+    - Existing year-end balance readout.
+  plot:
+    width: Fit within the content gutter without page-level horizontal scrolling; short localized month labels may be staggered or shown at alternating ticks if all twelve exact month labels stay in the table.
+    vertical_axis: Keep at least a readable low and high BRL tick and a visible balance-scale label; do not borrow the flow chart's scale.
+    marks: Preserve all twelve month positions and the pre-opening gap, including when available values are equal.
+  table: Allow values and labels to wrap inside the viewport; no clipped cent values or page-level horizontal overflow.
+distinct_element:
+  name: Opening boundary
+  rule: If the selected year contains both null and available months, place one restrained cyan rule at the first available month position, labeled Opening active from this month end. It distinguishes unavailable history from a true zero without implying a new transaction or exact opening day.
+  limits: Omit the rule when all months are null or all are available; do not add decorative grid markers or repeated data cards.
+states:
+  all_unconfigured:
+    plot: Replace marks with a textual Not configured state; retain the stock-section heading and scope explanation.
+    table: List all twelve competences as Not configured.
+    year_end: Not configured, never BRL 0.00.
+  partial_year:
+    plot: Blank pre-opening slots precede the opening boundary; available month-end points begin at the first non-null value and continue through December.
+    table: Null cells read Not configured; every available cell shows its exact localized BRL amount, including true BRL 0.00 when supplied.
+  all_year_configured:
+    plot: Twelve available month-end marks; repeated balances remain repeated points at the same level.
+    table: Twelve exact localized BRL amounts; December agrees with the existing year-end Investments readout.
+  request_loading_or_error:
+    plot: Follow the dashboard's existing textual loading/error state; never substitute an empty chart or zero-valued data.
+accessibility_and_motion:
+  semantics: Give the chart region a localized heading and description that identify it as consolidated period-end household balance; mark purely visual marks decorative when the complete table is available.
+  exact_values: The semantic table has a caption, Month and Investments balance column headers, and all twelve row headers in chronological order.
+  keyboard: Any interactive disclosure, if used, is keyboard reachable with existing visible focus; no hover-only value is required to read a month.
+  contrast: Reuse the existing navy field, ink/muted text, cyan emphasis, and line tokens; labels and marks remain distinguishable without relying on color alone.
+  reduced_motion: Avoid automatic point-by-point entrance or simulated growth; any optional response motion is removed under prefers-reduced-motion.
+  localization: Localize section title, scale labels, month names, Not configured, scope note, and table headings in en and pt-BR; format currency in the active locale.

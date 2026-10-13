@@ -1,0 +1,24 @@
+{
+  "name": "@in-cash-out/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "start": "tsx src/index.ts",
+    "test": "vitest --passWithNoTests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@in-cash-out/contracts": "0.0.0",
+    "@in-cash-out/domain": "0.0.0",
+    "pg": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "tsx": "4.20.5",
+    "vitest": "5.0.1"
+  }
+}

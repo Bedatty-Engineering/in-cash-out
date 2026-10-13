@@ -1,0 +1,30 @@
+{
+  "name": "in-cash-out",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tests/e2e"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @in-cash-out/web",
+    "build": "npm run build --workspaces --if-present",
+    "check:english": "node scripts/check-english.mjs",
+    "lint": "npm run check:english && npm run lint --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "test:integration": "npm run test:integration --workspaces --if-present",
+    "test:e2e": "npm run test:e2e --workspaces --if-present",
+    "visual:evidence": "playwright test -c playwright.evidence.config.ts",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "22.17.2",
+    "@playwright/test": "1.63.0",
+    "@vitest/coverage-v8": "5.0.1",
+    "typescript": "5.9.2",
+    "vitest": "5.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

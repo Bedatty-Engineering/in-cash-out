@@ -1,0 +1,52 @@
+{
+  "competence": "2026-09",
+  "transactions": [
+    { "type": "income", "amountCents": 10000, "competence": "2026-09", "status": "paid", "settledAt": "2026-09-30T15:00:00.000Z" },
+    { "type": "expense", "categoryName": "Food", "amountCents": 7000, "competence": "2026-09", "status": "paid", "settledAt": "2026-10-01T15:00:00.000Z", "paymentMethod": "pix" },
+    { "type": "transfer", "amountCents": 2000, "competence": "2026-09", "status": "paid", "settledAt": "2026-09-20T15:00:00.000Z", "paymentMethod": "pix" },
+    { "type": "expense", "categoryName": "Housing", "amountCents": 5000, "competence": "2026-09", "status": "paid", "settledAt": "2026-09-02T15:00:00.000Z" },
+    { "type": "expense", "categoryName": "Food", "amountCents": 3000, "competence": "2026-09", "status": "pending" },
+    { "type": "income", "amountCents": 9000, "competence": "2026-09", "status": "cancelled" },
+    { "type": "expense", "categoryName": "Food", "amountCents": 8000, "competence": "2026-10", "status": "paid", "settledAt": "2026-10-01T15:00:00.000Z" },
+    { "type": "contribution", "amountCents": 4000, "competence": "2026-09", "status": "paid", "settledAt": "2026-09-10T15:00:00.000Z" }
+  ],
+  "vaultMovements": [
+    { "direction": "contribution", "amountCents": 20000, "movementDate": "2026-08-31", "status": "completed" },
+    { "direction": "withdrawal", "amountCents": 3000, "movementDate": "2026-09-30", "status": "completed" },
+    { "direction": "contribution", "amountCents": 9000, "movementDate": "2026-10-01", "status": "completed" },
+    { "direction": "withdrawal", "amountCents": 1000, "movementDate": "2026-09-15", "status": "reversed" }
+  ],
+  "fundPixAdvances": [
+    { "principalCents": 9000, "advanceDate": "2026-09-01", "status": "partially_repaid", "repayments": [
+      { "amountCents": 3000, "paidAt": "2026-09-30", "status": "paid" },
+      { "amountCents": 1000, "paidAt": "2026-09-12", "status": "reversed" },
+      { "amountCents": 2000, "paidAt": "2026-10-01", "status": "paid" }
+    ] },
+    { "principalCents": 4000, "advanceDate": "2026-08-31", "status": "open", "repayments": [] },
+    { "principalCents": 5000, "advanceDate": "2026-09-30", "status": "open", "repayments": [] },
+    { "principalCents": 2000, "advanceDate": "2026-09-20", "status": "cancelled", "repayments": [] },
+    { "principalCents": 2000, "advanceDate": "2026-09-20", "status": "planned", "repayments": [] },
+    { "principalCents": 2000, "advanceDate": "2026-09-20", "status": "pending", "repayments": [] },
+    { "principalCents": 2000, "advanceDate": "2026-09-20", "status": "reversed", "repayments": [] },
+    { "principalCents": 2000, "advanceDate": "2026-10-01", "status": "open", "repayments": [] }
+  ],
+  "investmentOpening": { "asOfDate": "2026-08-31", "balanceCents": 100000 },
+  "investmentMovements": [
+    { "kind": "contribution", "amountCents": 5000, "movementDate": "2026-09-01", "status": "completed" },
+    { "kind": "withdrawal", "amountCents": 1000, "movementDate": "2026-09-30", "status": "completed" },
+    { "kind": "valuation_adjustment", "amountCents": -250, "movementDate": "2026-09-30", "status": "completed" },
+    { "kind": "contribution", "amountCents": 7000, "movementDate": "2026-10-01", "status": "completed" },
+    { "kind": "valuation_adjustment", "amountCents": 999, "movementDate": "2026-09-20", "status": "reversed" }
+  ],
+  "expected": {
+    "totalIncomeCents": 10000,
+    "totalExpenseCents": 12000,
+    "resultCents": -2000,
+    "foodExpenseCents": 7000,
+    "nonFoodExpenseCents": 5000,
+    "vaultBalanceCents": 17000,
+    "pixOutflowCents": 9000,
+    "loanOutstandingPrincipalCents": 15000,
+    "investmentBalanceCents": 3750
+  }
+}
