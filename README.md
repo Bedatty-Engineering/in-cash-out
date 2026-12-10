@@ -1,6 +1,28 @@
-# in-cash-out local environment
+# in-cash-out
 
 This repository contains the local-only foundation for the in-cash-out household finance application. It runs the web application, PostgreSQL, GoTrue authentication, Mailpit, a worker health endpoint, ordered migrations, and sample seed identities with Docker Compose. No Proxmox, Kubernetes, production, or external email configuration is included.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Docker Compose](https://img.shields.io/badge/Docker_Compose-local_stack-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+
+## 🧭 Local architecture
+
+```mermaid
+flowchart LR
+    U["🙋 Household user"] --> W["🖥️ Next.js web app"]
+    W --> A["🔐 GoTrue authentication"]
+    A --> M["📬 Mailpit local inbox"]
+    W --> D["🐘 PostgreSQL"]
+    Q["⚙️ Worker"] --> D
+    V["🧱 Versioned migrations"] --> D
+    S["🌱 Sample seed data"] --> D
+    T["🧪 Playwright and smoke tests"] --> W
+    T --> A
+    T --> Q
+```
+
+The stack is for local development only. Compose starts the web app, worker, authentication service, database, migration and seed jobs, and Mailpit; it does not configure a hosted or production environment.
 
 ## Prerequisites
 
@@ -83,3 +105,24 @@ This reset is a manual recovery operation only. It is not run by the start, test
 ## Scope and pending decisions
 
 Phase 0 records known financial behavior and unresolved questions in `docs/phase-0/financial-characterization.md`. The local application includes authentication, household isolation, accounts, categories, transactions, auditing, household income configuration, recurrence generation and history, installment plans and adjustments, the approved Food budget workflow, a household-scoped Vault ledger at `/vault`, Loans & repayments at `/loans`, and a monthly dashboard at `/dashboard` with column-based income/expense comparison and a Food/non-Food pie chart. Both Phase 2 feature checkpoints and integrated Vault/Loans validation are approved. The required local Phase 2 verification passed; Phase 2 remains in progress in accordance with the user's direction. No unconfirmed aggregate account-balance formula is implemented. Approved dashboard and closing rules are documented. Phase 3 is in progress: monthly calculations, authenticated API, and responsive dashboard are locally tested; reconciliation is gated on user review of the corrected source mapping. Investments movement entry and closing are not yet implemented. Proxmox, Kubernetes, hosting, and production hardening remain deferred.
+
+## 🛠️ Development map
+
+This is an npm workspaces monorepo:
+
+```text
+apps/
+├── web/            # Next.js household finance UI and API
+└── worker/         # Background processing and health endpoint
+packages/
+├── contracts/      # Shared request and response contracts
+├── database/       # PostgreSQL access, migrations, and seed logic
+└── domain/         # Financial calculations and domain behavior
+tests/
+└── e2e/            # Browser tests and Compose smoke checks
+docs/               # Financial characterization, project rules, and plans
+```
+
+For host-independent local verification, use the Compose commands in [Verify](#verify). The root `package.json` also exposes `npm run build`, `npm run lint`, `npm test`, `npm run test:integration`, `npm run test:e2e`, and `npm run typecheck` for environments with Node.js 22 or newer. Integration tests that need PostgreSQL must use a disposable test database; never point them at a household database containing data you need to keep.
+
+See [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md) for financial, privacy, language, and collaboration constraints. [AGENTS.md](./AGENTS.md) adds repository guidance for automated coding agents.
