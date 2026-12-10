@@ -6,9 +6,12 @@ on:
     types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
+  actions: read
   contents: read
-  issues: read
-  pull-requests: read
+  issues: write
+  packages: read
+  pull-requests: write
+  security-events: write
 
 concurrency:
   group: pr-validation-${{ github.event.pull_request.number || github.ref }}
