@@ -18,13 +18,17 @@
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
-    "@types/node": "22.17.2",
     "@playwright/test": "1.63.0",
-    "@vitest/coverage-v8": "5.0.1",
+    "@types/node": "22.17.2",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "5.9.2",
-    "vitest": "5.0.1"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.12"
   }
 }
