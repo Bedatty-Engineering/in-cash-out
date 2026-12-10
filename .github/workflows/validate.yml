@@ -18,10 +18,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify-operator:
+    name: Verify repository operator
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Confirm bedatty-bot credentials are available
+        env:
+          GH_TOKEN: ${{ secrets.REPOSITORY_OPERATOR }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::REPOSITORY_OPERATOR is unavailable to this workflow run."
+            exit 1
+          fi
+          login="$(gh api user --jq '.login')"
+          if [[ "$login" != "bedatty-bot" ]]; then
+            echo "::error::REPOSITORY_OPERATOR must authenticate as bedatty-bot (got $login)."
+            exit 1
+          fi
+
   validate:
     uses: Bedatty-Engineering/modules-hub/.github/workflows/validate.yml@tier-1
     with:
       is_pull_request: true
       enable_codeql: false
-    secrets:
-      repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
+    secrets: inherit
