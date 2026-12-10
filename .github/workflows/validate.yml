@@ -7,6 +7,7 @@ on:
 
 permissions:
   actions: read
+  checks: read
   contents: read
   issues: write
   packages: read
@@ -25,6 +26,15 @@ jobs:
       enable_codeql: false
       enable_summary_comment: false
     secrets: inherit
+
+  auto-approve:
+    name: Auto-approve allowlisted pull requests
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/auto-approve.yml@tier-1
+    with:
+      target_branch: feat/phase-3-dashboard
+      validation_workflow_name: PR Validation
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
 
   report-data:
     name: Prepare validation report data
