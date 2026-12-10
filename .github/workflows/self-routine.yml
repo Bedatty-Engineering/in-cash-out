@@ -27,12 +27,11 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
     with:
-      routine: all
+      routine: ${{ github.event_name == 'push' && 'labels-sync' || 'all' }}
       dry_run: false
       is_schedule: ${{ github.event_name == 'schedule' }}
       merged_branch: ${{ github.event_name == 'pull_request' && github.event.pull_request.merged && github.event.pull_request.head.ref || '' }}
       protected_branches: main,master,dev,stg,develop,release/*,release-candidate,hotfix/*,tier-*,feat/phase-3-dashboard
       labels_sync_skip_delete: true
-      repository_description: Local development environment for the in-cash-out household finance application, including web, worker, authentication, database, and test services.
     secrets:
       REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}

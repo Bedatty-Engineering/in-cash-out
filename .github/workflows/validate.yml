@@ -23,5 +23,49 @@ jobs:
     with:
       is_pull_request: true
       enable_codeql: false
-    secrets:
-      repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
+      enable_summary_comment: false
+    secrets: inherit
+
+  report-data:
+    name: Prepare validation report data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [validate]
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.draft != true
+    steps:
+      - name: Write validation outcomes
+        env:
+          RESULTS_PATH: ${{ runner.temp }}/pr-validation-results.json
+          VALIDATE_RESULT: ${{ needs.validate.result }}
+          VALIDATE_OUTPUTS: ${{ toJSON(needs.validate.outputs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          COMMITLINT="$(jq -r '.commitlint_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          TITLE="$(jq -r '.title_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          DESCRIPTION="$(jq -r '.description_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          SOURCE="$(jq -r '.source_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          SIZE="$(jq -r '.size_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          LABEL="$(jq -r '.label_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          ASSIGNEE="$(jq -r '.assignee_result // "skipped"' <<<"$VALIDATE_OUTPUTS")"
+          jq -n \
+            --arg validate "$VALIDATE_RESULT" \
+            --arg commitlint "$COMMITLINT" \
+            --arg title "$TITLE" \
+            --arg description "$DESCRIPTION" \
+            --arg source "$SOURCE" \
+            --arg size "$SIZE" \
+            --arg label "$LABEL" \
+            --arg assignee "$ASSIGNEE" \
+            '{base: $validate, commitlint: $commitlint, title: $title,
+              description: $description, source: $source, size: $size,
+              label: $label, assignee: $assignee}' \
+            > "$RESULTS_PATH"
+
+      - name: Upload validation outcomes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: pr-validation-results
+          path: ${{ runner.temp }}/pr-validation-results.json
+          if-no-files-found: error
+          retention-days: 1
