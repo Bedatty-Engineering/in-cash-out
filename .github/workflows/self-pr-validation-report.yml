@@ -16,6 +16,11 @@ on:
         description: Completed PR Validation run for the current pull request head
         required: true
         type: number
+      allow_merged:
+        description: Allow reporting only if the PR is already merged and the run matches its final head SHA
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -71,6 +76,7 @@ jobs:
           WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
           DISPATCH_PR_NUMBER: ${{ inputs.pull_request_number }}
           DISPATCH_RUN_ID: ${{ inputs.validation_run_id }}
+          ALLOW_MERGED: ${{ inputs.allow_merged }}
         shell: bash
         run: |
           set -euo pipefail
@@ -102,12 +108,28 @@ jobs:
             echo "::error::Validation run $run_id was not triggered by a pull request."
             exit 1
           fi
+          if [[ "$(jq -r '.status' <<<"$run")" != "completed" ]]; then
+            echo "::error::Validation run $run_id has not completed."
+            exit 1
+          fi
           expected_sha="$(jq -r '.head_sha' <<<"$run")"
+          run_repository="$(jq -r '.head_repository.full_name // empty' <<<"$run")"
           pr="$(gh api "repos/$GH_REPO/pulls/$number")"
-          if [[ "$(jq -r '.state' <<<"$pr")" != "open" \
-            || "$(jq -r '.head.sha' <<<"$pr")" != "$expected_sha" \
-            || "$(jq -r '.head.repo.full_name' <<<"$pr")" != "$GH_REPO" ]]; then
-            echo "::notice::The pull request is closed or has a newer commit; skipping this stale report."
+          pr_state="$(jq -r '.state' <<<"$pr")"
+          pr_merged="$(jq -r '.merged' <<<"$pr")"
+          pr_head_repository="$(jq -r '.head.repo.full_name // empty' <<<"$pr")"
+          if [[ "$run_repository" != "$GH_REPO" || "$pr_head_repository" != "$GH_REPO" \
+            || "$(jq -r '.head.sha' <<<"$pr")" != "$expected_sha" ]]; then
+            echo "::error::The validation run and pull request must refer to the same repository and head SHA."
+            exit 1
+          fi
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$ALLOW_MERGED" == "true" ]]; then
+            if [[ "$pr_state" != "closed" || "$pr_merged" != "true" ]]; then
+              echo "::error::allow_merged requires a merged pull request."
+              exit 1
+            fi
+          elif [[ "$pr_state" != "open" || "$pr_merged" == "true" ]]; then
+            echo "::notice::The pull request is closed or merged; skipping this stale report."
             exit 0
           fi
           echo "number=$number" >> "$GITHUB_OUTPUT"
