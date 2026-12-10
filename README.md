@@ -126,3 +126,10 @@ docs/               # Financial characterization, project rules, and plans
 For host-independent local verification, use the Compose commands in [Verify](#verify). The root `package.json` also exposes `npm run build`, `npm run lint`, `npm test`, `npm run test:integration`, `npm run test:e2e`, and `npm run typecheck` for environments with Node.js 22 or newer. Integration tests that need PostgreSQL must use a disposable test database; never point them at a household database containing data you need to keep.
 
 See [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md) for financial, privacy, language, and collaboration constraints. [AGENTS.md](./AGENTS.md) adds repository guidance for automated coding agents.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Bedatty-Engineering"><strong>Bedatty Engineering</strong></a> — personal projects and experiments<br />
+  <sub>Thank you for stopping by.</sub>
+</p>

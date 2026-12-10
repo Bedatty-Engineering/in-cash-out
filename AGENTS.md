@@ -54,3 +54,8 @@ Prefer the Compose-based checks when host Node.js tooling is unavailable. Before
 - `.github/workflows/self-routine.yml` is a thin caller of `modules-hub` at `@tier-1`. It runs scheduled/manual maintenance, syncs configured labels without deleting custom ones, updates the repository description through `REPOSITORY_OPERATOR`, and requests merged-branch cleanup only after a merged PR.
 - Do not add `pull_request_target`, check out PR heads in the routine, or pass repository secrets to jobs that execute PR code.
 - Keep `.github/labels.yml` declarative and preserve labels already used by the project.
+
+## README footer
+
+- End the repository README with the shared Bedatty Engineering footer from [the organization README](https://github.com/Bedatty-Engineering/.github/blob/main/README.md). Keep it identical across repositories.
+- Do not add a separate `Credits` section just to repeat Bedatty Engineering ownership or maintainer attribution. Keep license and copyright notices in their own section.
