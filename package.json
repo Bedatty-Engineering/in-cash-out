@@ -21,7 +21,7 @@
     "@playwright/test": "1.65.2",
     "@types/node": "22.17.2",
     "@vitest/coverage-v8": "5.1.2",
-    "typescript": "5.9.2",
+    "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
   "engines": {
