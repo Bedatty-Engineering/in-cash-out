@@ -13,11 +13,11 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "pg": "8.23.0"
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "@types/pg": "8.23.1",
-    "tsx": "4.20.5",
+    "tsx": "4.23.15",
     "vitest": "5.1.2"
   }
 }
