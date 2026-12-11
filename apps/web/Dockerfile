@@ -1,4 +1,4 @@
-FROM node:22.20.0-bookworm-slim AS dependencies
+FROM node:26.14.0-bookworm-slim AS dependencies
 WORKDIR /workspace
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/package.json
@@ -14,7 +14,7 @@ COPY apps/web apps/web
 COPY packages packages
 RUN npm run build --workspace @in-cash-out/web
 
-FROM node:22.20.0-bookworm-slim AS runtime
+FROM node:26.14.0-bookworm-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /workspace
 COPY --from=dependencies /workspace/node_modules ./node_modules
