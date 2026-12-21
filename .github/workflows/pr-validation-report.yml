@@ -148,7 +148,7 @@ jobs:
 
       - name: Update PR validation report as bedatty-bot
         if: steps.pr.outputs.number != ''
-        uses: Bedatty-Engineering/modules-hub/composite/hub/pr-summary@v1
+        uses: Bedatty-Engineering/modules-hub/composite/hub/pr-summary@v2
         with:
           github-token: ${{ secrets.REPOSITORY_OPERATOR }}
           expected-bot-login: bedatty-bot
